@@ -43,6 +43,7 @@ cd "$DIR"
 case "$TARGET" in
     linux)
         vendor_binaries ""
+        [ -x venv/bin/pip ] || python3 -m venv venv
         venv/bin/pip install -q -r requirements.txt pyinstaller
         venv/bin/pyinstaller --noconfirm --clean --workpath build/linux Baixador.spec
         ;;
